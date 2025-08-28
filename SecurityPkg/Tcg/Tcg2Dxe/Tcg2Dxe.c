@@ -2788,6 +2788,10 @@ DriverEntry (
   } else {
     DEBUG ((DEBUG_INFO, "Tpm2GetCapabilityManufactureID - %08x\n", mTcgDxeData.BsCap.ManufacturerID));
   }
+  
+  DEBUG ((DEBUG_ERROR, ">>> PPK: TPM Manufacturer read\n"));
+  ASSERT_EFI_ERROR (1);
+
 
   DEBUG_CODE_BEGIN ();
   UINT32  FirmwareVersion1;

@@ -587,12 +587,14 @@ Tpm2NvRead (
   SendBufferSize              = (UINT32)(Buffer - (UINT8 *)&SendBuffer);
   SendBuffer.Header.paramSize = SwapBytes32 (SendBufferSize);
 
+  DEBUG ((DEBUG_ERROR, "PPK: Tpm2NvRead - Started - %x\n", Status));
   //
   // send Tpm command
   //
   RecvBufferSize = sizeof (RecvBuffer);
   Status         = Tpm2SubmitCommand (SendBufferSize, (UINT8 *)&SendBuffer, &RecvBufferSize, (UINT8 *)&RecvBuffer);
   if (EFI_ERROR (Status)) {
+    DEBUG ((DEBUG_ERROR, "PPK: Tpm2NvRead - Error - %x\n", Status));
     goto Done;
   }
 
